@@ -1,0 +1,50 @@
+namespace: wiki
+
+fastapi:
+  image_name: "wiki-service:local"
+  imagePullPolicy: IfNotPresent
+  replicaCount: 2
+
+  service:
+    type: ClusterIP
+    port: 8000
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "256Mi"
+
+postgres:
+  enabled: true
+  image: "postgres:15"
+  username: "wikiuser"
+  password: "wikisecret"
+  database: "wikidb"
+  port: 5432
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "200m"
+      memory: "512Mi"
+
+prometheus:
+  enabled: true
+  image: "prom/prometheus:v2.53.0"
+  scrapeInterval: "5s"
+
+grafana:
+  enabled: true
+  image: "grafana/grafana:11.2.0"
+  adminUser: "admin"
+  adminPassword: "admin"
+
+ingress:
+  enabled: true
+  className: "traefik"
+  host: "localhost"

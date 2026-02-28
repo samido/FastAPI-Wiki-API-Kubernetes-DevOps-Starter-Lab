@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "wiki-chart.fastapi.fullname" . }}
+  labels:
+    {{- include "wiki-chart.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.fastapi.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "wiki-chart.fastapi.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "wiki-chart.fastapi.fullname" . }}
+        {{- include "wiki-chart.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: wiki-service
+          image: {{ .Values.fastapi.image_name }}
+          imagePullPolicy: {{ .Values.fastapi.imagePullPolicy }}
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: wiki-db-secret
+          resources:
+            requests:
+              cpu: {{ .Values.fastapi.resources.requests.cpu | quote }}
+              memory: {{ .Values.fastapi.resources.requests.memory | quote }}
+            limits:
+              cpu: {{ .Values.fastapi.resources.limits.cpu | quote }}
+              memory: {{ .Values.fastapi.resources.limits.memory | quote }}

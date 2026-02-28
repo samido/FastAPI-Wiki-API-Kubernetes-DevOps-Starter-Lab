@@ -1,0 +1,56 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wiki-ingress
+  labels:
+    app: wiki
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          # FastAPI - users, posts, docs, metrics
+          - path: /users
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-wiki-service
+                port:
+                  number: 8000
+          - path: /posts
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-wiki-service
+                port:
+                  number: 8000
+          - path: /docs
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-wiki-service
+                port:
+                  number: 8000
+          - path: /openapi.json
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-wiki-service
+                port:
+                  number: 8000
+          - path: /metrics
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-wiki-service
+                port:
+                  number: 8000
+
+          # Grafana under /grafana
+          - path: /grafana
+            pathType: Prefix
+            backend:
+              service:
+                name: wiki-grafana
+                port:
+                  number: 3000

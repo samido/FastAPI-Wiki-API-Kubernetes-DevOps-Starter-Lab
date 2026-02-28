@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wiki-grafana-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  creation-dashboard.json: |
+    {
+      "id": null,
+      "uid": "creation-dashboard-678",
+      "title": "creation",
+      "timezone": "browser",
+      "schemaVersion": 36,
+      "version": 1,
+      "refresh": "5s",
+      "time": {
+        "from": "now-15m",
+        "to": "now"
+      },
+      "panels": [
+        {
+          "type": "timeseries",
+          "title": "User & Post Creation Rate",
+          "id": 1,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "Prometheus"
+          },
+          "targets": [
+            {
+              "expr": "rate(users_created_total[5m])",
+              "legendFormat": "users_created_rate",
+              "refId": "A"
+            },
+            {
+              "expr": "rate(posts_created_total[5m])",
+              "legendFormat": "posts_created_rate",
+              "refId": "B"
+            }
+          ],
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            }
+          },
+          "gridPos": {
+            "h": 12,
+            "w": 24,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    }
